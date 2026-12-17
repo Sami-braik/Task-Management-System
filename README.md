@@ -1,11 +1,10 @@
 <div align="center">
-  <img src="NEW_IMAGE_URL"
+  <img src="https://github.com/user-attachments/assets/229e425c-980d-4362-a3b2-53e951d93172"
        alt="TaskFlow - Hierarchical Task Management System"
        width="100%">
 </div>
 
 <br>
-
 <div align="center">
 
 # 🚀 TaskFlow — Task Management System
