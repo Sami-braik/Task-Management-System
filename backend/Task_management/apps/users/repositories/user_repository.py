@@ -8,30 +8,42 @@ class UserRepository():
 
     @staticmethod
     def get_employee_by_username(username):
-        return User.objects.filter(username = username).first()
+        return User.objects.filter(username__iexact = username).first()
 
     @staticmethod
     def get_employee_by_email(email):
         return User.objects.filter(email__iexact = email).first()
 
     @staticmethod
-    def get_all_employees():
-        return User.objects.all()
+    def get_all_employees(ordering="username"):
+        return User.objects.filter(
+            role__in=[
+                User.Role.DEVELOPER,
+                User.Role.TEAM_LEADER
+            ],
+        ).order_by(ordering)
 
     @staticmethod
-    def get_team_leaders():
+    def get_team_leaders(ordering="username"):
         return User.objects.filter(
             role = User.Role.TEAM_LEADER,
             is_active=True
-        )
+        ).order_by(ordering)
 
     @staticmethod
-    def get_employees_by_team_leader(team_leader):
+    def get_managers(ordering="username"):
+        return User.objects.filter(
+            role=User.Role.MANAGER,
+            is_active=True
+        ).order_by(ordering)
+
+    @staticmethod
+    def get_employees_by_team_leader(team_leader, ordering="username"):
         return User.objects.filter(
             role=User.Role.DEVELOPER,
             team_leader = team_leader,
             is_active=True
-            )
+            ).order_by(ordering)
 
     @staticmethod
     def create_employee(**data):
