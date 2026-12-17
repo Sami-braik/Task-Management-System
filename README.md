@@ -1,10 +1,8 @@
-
 <div align="center">
-  <img src="[IMAGE_URL](https://github.com/user-attachments/assets/ff66065b-dbd7-4ad9-b6e5-3a6d34015043)" width="100%" alt="TaskFlow Cover">
+  <img src="https://github.com/user-attachments/assets/ff66065b-dbd7-4ad9-b6e5-3a6d34015043" width="100%" alt="TaskFlow Cover">
 </div>
 
 <br>
-
 <div align="center">
 
 # 🚀 TaskFlow — Task Management System
