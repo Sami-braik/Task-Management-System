@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------- */
+/* Design tokens                                                          */
+/* A single source of truth for colour, radius and shadow so every page   */
+/* reads as one product instead of a pile of ad-hoc styles.               */
+/* ---------------------------------------------------------------------- */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, Helvetica, Arial, sans-serif;
+
+  /* Primary: confident blue used for actions, links, active nav state */
+  --color-primary-50: #eef4ff;
+  --color-primary-100: #dbe7fe;
+  --color-primary-200: #bfd4fe;
+  --color-primary-300: #93b6fd;
+  --color-primary-400: #608ffa;
+  --color-primary-500: #3b6ef5;
+  --color-primary-600: #2557ea;
+  --color-primary-700: #1e44d6;
+  --color-primary-800: #1f3aad;
+  --color-primary-900: #1f3589;
+
+  /* Accent: warm yellow reserved for highlights / emphasis, used sparingly */
+  --color-accent-300: #fde68a;
+  --color-accent-400: #fbcf3f;
+  --color-accent-500: #f5b40c;
+
+  /* Neutral app surface */
+  --color-surface: #f6f7fb;
+  --color-surface-muted: #eef0f6;
+
+  --radius-card: 1rem;
+  --shadow-card: 0 1px 2px 0 rgb(16 24 40 / 0.04), 0 1px 3px 0 rgb(16 24 40 / 0.06);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    @apply bg-(--color-surface) text-slate-900 font-sans antialiased;
+  }
+
+  /* Consistent, visible focus ring across every interactive element */
+  :focus-visible {
+    outline: 2px solid var(--color-primary-600);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
